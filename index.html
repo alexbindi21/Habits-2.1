@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Habit Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+[data-theme="dark"]{
+  --bg:#04070f;
+  --bg1:rgba(56,105,255,0.15);--bg2:rgba(120,60,220,0.10);--bg3:rgba(30,80,180,0.08);
+  --card:rgba(10,25,60,0.60);--bdr:rgba(80,120,255,0.18);--bdr-h:rgba(120,160,255,0.35);
+  --top:rgba(120,160,255,0.50);
+  --text:#c8d8f0;--dim:#4a6090;--muted:#2a4070;--val:#e8f0ff;
+  --a1:#60a5fa;--a2:#a78bfa;
+  --logo:linear-gradient(135deg,#7eb8ff,#a78bfa,#60a5fa);
+  --btn-bg:rgba(60,100,255,0.12);--btn-bdr:rgba(80,140,255,0.25);--btn-c:#a0c0ff;
+  --inp-bg:rgba(5,15,40,0.70);--inp-bdr:rgba(50,90,180,0.25);
+  --check-done:rgba(96,165,250,0.12);
+  --morning:#fbbf24;--afternoon:#f97316;--night:#a78bfa;
+  --morning-top:rgba(251,191,36,0.40);--afternoon-top:rgba(249,115,22,0.40);--night-top:rgba(167,139,250,0.40);
+  --progress-bg:rgba(30,50,120,0.50);
+  --del:#1a3060;--scroll:rgba(60,100,200,0.30);
+  --font:'Inter',system-ui,sans-serif;
+  --streak:#fb923c;--streak-glow:rgba(251,146,60,0.25);
+  --grid-empty:rgba(60,90,160,0.15);--grid-future:rgba(60,90,160,0.05);
+  --best-bg:rgba(40,30,10,0.70);--best-bdr:rgba(200,150,30,0.25);--best:#fbbf24;
+}
+[data-theme="light"]{
+  --bg:#eef2ff;
+  --bg1:rgba(99,102,241,0.10);--bg2:rgba(167,139,250,0.08);--bg3:rgba(59,130,246,0.06);
+  --card:rgba(255,255,255,0.72);--bdr:rgba(99,102,241,0.20);--bdr-h:rgba(99,102,241,0.40);
+  --top:rgba(99,102,241,0.50);
+  --text:#1e2a5e;--dim:#7080b0;--muted:#a0aad0;--val:#111830;
+  --a1:#4f46e5;--a2:#7c3aed;
+  --logo:linear-gradient(135deg,#4f46e5,#7c3aed,#2563eb);
+  --btn-bg:rgba(99,102,241,0.10);--btn-bdr:rgba(99,102,241,0.30);--btn-c:#4f46e5;
+  --inp-bg:rgba(240,242,255,0.90);--inp-bdr:rgba(99,102,241,0.25);
+  --check-done:rgba(79,70,229,0.08);
+  --morning:#d97706;--afternoon:#c2410c;--night:#6d28d9;
+  --morning-top:rgba(217,119,6,0.40);--afternoon-top:rgba(194,65,12,0.40);--night-top:rgba(109,40,217,0.40);
+  --progress-bg:rgba(99,102,241,0.12);
+  --del:#c7d2fe;--scroll:rgba(99,102,241,0.20);
+  --font:'Inter',system-ui,sans-serif;
+  --streak:#ea580c;--streak-glow:rgba(234,88,12,0.20);
+  --grid-empty:rgba(99,102,241,0.06);--grid-future:rgba(99,102,241,0.02);
+  --best-bg:rgba(254,243,199,0.80);--best-bdr:rgba(217,119,6,0.25);--best:#d97706;
+}
+[data-theme="coffee"]{
+  --bg:#181008;
+  --bg1:rgba(160,100,30,0.14);--bg2:rgba(100,60,20,0.10);--bg3:rgba(80,50,15,0.08);
+  --card:rgba(28,18,8,0.78);--bdr:rgba(180,130,60,0.20);--bdr-h:rgba(210,160,80,0.35);
+  --top:rgba(200,150,70,0.45);
+  --text:#e8d5b0;--dim:#8a6e45;--muted:#4a3820;--val:#f5e6c8;
+  --a1:#d4a05a;--a2:#c47c3a;
+  --logo:linear-gradient(135deg,#e8c080,#d4945a,#c47c3a);
+  --btn-bg:rgba(100,65,20,0.40);--btn-bdr:rgba(180,130,60,0.30);--btn-c:#e0c090;
+  --inp-bg:rgba(12,8,3,0.70);--inp-bdr:rgba(140,100,40,0.30);
+  --check-done:rgba(212,160,90,0.12);
+  --morning:#f59e0b;--afternoon:#f97316;--night:#c084fc;
+  --morning-top:rgba(245,158,11,0.35);--afternoon-top:rgba(249,115,22,0.35);--night-top:rgba(192,132,252,0.35);
+  --progress-bg:rgba(60,40,15,0.60);
+  --del:#3a2810;--scroll:rgba(140,100,40,0.30);
+  --font:'Playfair Display','Inter',serif;
+  --streak:#e0a050;--streak-glow:rgba(224,160,80,0.25);
+  --grid-empty:rgba(140,100,40,0.10);--grid-future:rgba(140,100,40,0.04);
+  --best-bg:rgba(38,26,8,0.80);--best-bdr:rgba(180,130,50,0.25);--best:#e0b060;
+}
+[data-theme="sunset"]{
+  --bg:#1a0a14;
+  --bg1:rgba(255,100,80,0.20);--bg2:rgba(255,150,50,0.14);--bg3:rgba(200,40,100,0.12);
+  --card:rgba(40,15,30,0.65);--bdr:rgba(255,130,90,0.22);--bdr-h:rgba(255,160,110,0.40);
+  --top:rgba(255,150,100,0.55);
+  --text:#ffd9c4;--dim:#b06868;--muted:#5a3040;--val:#fff0e0;
+  --a1:#fb923c;--a2:#f43f7e;
+  --logo:linear-gradient(135deg,#fbbf24,#fb7185,#f43f7e);
+  --btn-bg:rgba(255,100,80,0.15);--btn-bdr:rgba(255,140,100,0.30);--btn-c:#ffb088;
+  --inp-bg:rgba(25,8,15,0.70);--inp-bdr:rgba(200,90,80,0.30);
+  --check-done:rgba(251,146,60,0.14);
+  --morning:#fbbf24;--afternoon:#f97316;--night:#f43f7e;
+  --morning-top:rgba(251,191,36,0.45);--afternoon-top:rgba(249,115,22,0.45);--night-top:rgba(244,63,126,0.45);
+  --progress-bg:rgba(80,30,40,0.50);
+  --del:#5a2030;--scroll:rgba(255,130,90,0.30);
+  --font:'Inter',system-ui,sans-serif;
+  --streak:#fb923c;--streak-glow:rgba(251,146,60,0.30);
+  --grid-empty:rgba(255,130,90,0.10);--grid-future:rgba(255,130,90,0.04);
+  --best-bg:rgba(50,20,10,0.75);--best-bdr:rgba(251,191,36,0.30);--best:#fbbf24;
+}
+[data-theme="gate"]{
+  --bg:#0c1420;
+  --bg1:rgba(200,70,50,0.18);--bg2:rgba(40,80,120,0.14);--bg3:rgba(180,80,60,0.10);
+  --card:rgba(15,28,42,0.65);--bdr:rgba(200,90,65,0.22);--bdr-h:rgba(220,110,85,0.40);
+  --top:rgba(210,100,75,0.50);
+  --text:#cfe0ee;--dim:#5a7a96;--muted:#2a4258;--val:#eaf4ff;
+  --a1:#e0664a;--a2:#4a90c2;
+  --logo:linear-gradient(135deg,#e0664a,#f0a070,#4a90c2);
+  --btn-bg:rgba(200,90,65,0.14);--btn-bdr:rgba(210,100,75,0.28);--btn-c:#e89070;
+  --inp-bg:rgba(8,16,26,0.75);--inp-bdr:rgba(60,100,130,0.30);
+  --check-done:rgba(224,102,74,0.12);
+  --morning:#f0a070;--afternoon:#e0664a;--night:#4a90c2;
+  --morning-top:rgba(240,160,112,0.40);--afternoon-top:rgba(224,102,74,0.45);--night-top:rgba(74,144,194,0.40);
+  --progress-bg:rgba(20,50,75,0.55);
+  --del:#1a3850;--scroll:rgba(74,144,194,0.30);
+  --font:'Inter',system-ui,sans-serif;
+  --streak:#e0664a;--streak-glow:rgba(224,102,74,0.28);
+  --grid-empty:rgba(74,144,194,0.10);--grid-future:rgba(74,144,194,0.04);
+  --best-bg:rgba(20,35,15,0.75);--best-bdr:rgba(200,90,65,0.30);--best:#e89070;
+}
+
+body{
+  background:var(--bg);
+  background-image:radial-gradient(ellipse at 15% 10%,var(--bg1) 0%,transparent 50%),
+    radial-gradient(ellipse at 85% 30%,var(--bg2) 0%,transparent 50%),
+    radial-gradient(ellipse at 50% 90%,var(--bg3) 0%,transparent 50%);
+  color:var(--text);font-family:var(--font);min-height:100vh;padding:20px 14px 50px;
+  transition:background 0.3s,color 0.3s;
+}
+.wrap{max-width:520px;margin:0 auto}
+
+/* header */
+.hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px}
+.logo{font-size:22px;font-weight:800;letter-spacing:-0.5px;background:var(--logo);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+[data-theme="coffee"] .logo{font-family:'Playfair Display',serif}
+.hdr-btns{display:flex;gap:8px;flex-wrap:wrap}
+.hbtn{background:var(--btn-bg);border:1px solid var(--btn-bdr);border-radius:10px;color:var(--btn-c);padding:7px 13px;font-size:12px;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:'Inter',sans-serif}
+.hbtn:hover{background:var(--bdr-h);color:var(--val)}
+.hbtn.danger{border-color:rgba(239,68,68,0.35);color:#f87171}
+.hbtn.danger:hover{background:rgba(239,68,68,0.15)}
+
+/* theme bar */
+.theme-bar{display:flex;align-items:center;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.theme-label{font-size:11px;color:var(--dim);font-weight:600;letter-spacing:0.5px;font-family:'Inter',sans-serif}
+.tbtn{background:var(--btn-bg);border:1px solid var(--btn-bdr);border-radius:8px;color:var(--dim);padding:5px 11px;font-size:11px;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:'Inter',sans-serif}
+.tbtn.active{background:var(--card);border-color:var(--a1);color:var(--val)}
+.tbtn:hover{color:var(--text)}
+
+/* MAIN TABS */
+.main-tabs{display:flex;gap:8px;margin-bottom:16px;background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:5px;backdrop-filter:blur(20px)}
+.main-tab{flex:1;text-align:center;padding:10px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;color:var(--dim);transition:all 0.2s;font-family:'Inter',sans-serif}
+[data-theme="coffee"] .main-tab{font-family:'Playfair Display',serif}
+.main-tab.active{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;box-shadow:0 2px 12px var(--check-done)}
+.view{display:none}
+.view.active{display:block}
+
+/* date + progress */
+.date-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px}
+.date-label{font-size:13px;color:var(--dim);font-family:'Inter',sans-serif}
+.date-label span{color:var(--a1);font-weight:700}
+.progress-wrap{display:flex;align-items:center;gap:8px}
+.progress-txt{font-size:12px;color:var(--dim);font-weight:600;font-family:'Inter',sans-serif;min-width:55px;text-align:right}
+.progress-bg{background:var(--progress-bg);border-radius:6px;height:6px;width:80px;overflow:hidden}
+.progress-fill{height:6px;border-radius:6px;transition:width 0.4s ease;background:linear-gradient(90deg,var(--a1),var(--a2))}
+
+/* section cards */
+.section{background:var(--card);border:1px solid var(--bdr);border-radius:16px;margin-bottom:14px;overflow:hidden;backdrop-filter:blur(20px);transition:all 0.2s}
+.section-hdr{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-bottom:1px solid var(--bdr);position:relative}
+.section-hdr::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--section-top,var(--top)),transparent)}
+.section-title{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--section-color,var(--a1))}
+[data-theme="coffee"] .section-title{font-family:'Playfair Display',serif}
+.section-icon{font-size:16px}
+.section-count{font-size:11px;color:var(--dim);font-family:'Inter',sans-serif;font-weight:500}
+
+/* task items */
+.task{display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid var(--bdr);cursor:pointer;transition:background 0.15s;user-select:none}
+.task:last-child{border-bottom:none}
+.task:hover{background:var(--check-done)}
+.task.done{background:var(--check-done);border-left:2px solid var(--section-color,var(--a1))}
+.task.done .task-text{color:var(--dim);text-decoration:line-through;text-decoration-color:var(--muted)}
+
+/* checkbox */
+.checkbox{width:20px;height:20px;border-radius:6px;border:2px solid var(--bdr-h);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all 0.2s;background:transparent}
+.task.done .checkbox{background:var(--section-color,var(--a1));border-color:var(--section-color,var(--a1))}
+.checkbox svg{opacity:0;transition:opacity 0.15s;width:11px;height:11px}
+.task.done .checkbox svg{opacity:1}
+
+.task-text{font-size:13px;font-weight:500;color:var(--text);transition:color 0.2s;flex:1;line-height:1.4}
+
+/* streak badge */
+.streak-badge{display:flex;align-items:center;gap:2px;font-size:10px;font-weight:700;color:var(--streak);background:var(--streak-glow);border-radius:20px;padding:2px 7px;flex-shrink:0;font-family:'Inter',sans-serif;white-space:nowrap}
+
+/* add task */
+.add-row{display:flex;gap:8px;padding:10px 16px;border-top:1px solid var(--bdr);background:var(--check-done)}
+.add-input{flex:1;background:var(--inp-bg);border:1px solid var(--inp-bdr);border-radius:8px;color:var(--text);padding:7px 10px;font-size:12px;outline:none;font-family:'Inter',sans-serif;transition:border-color 0.2s}
+.add-input:focus{border-color:var(--a1)}
+.add-input::placeholder{color:var(--muted)}
+.add-btn{background:var(--btn-bg);border:1px solid var(--btn-bdr);border-radius:8px;color:var(--btn-c);padding:7px 12px;font-size:13px;cursor:pointer;font-weight:700;transition:all 0.2s;flex-shrink:0}
+.add-btn:hover{background:var(--bdr-h)}
+
+/* save badge */
+.save-badge{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:5px 13px;font-size:11px;margin-bottom:14px;font-weight:500;font-family:'Inter',sans-serif;transition:all 0.3s}
+.save-badge.saved{background:rgba(16,60,40,0.60);border:1px solid rgba(52,211,153,0.30);color:#6ee7b7}
+[data-theme="light"] .save-badge.saved{background:rgba(209,250,229,0.70);border:1px solid rgba(16,185,129,0.30);color:#065f46}
+[data-theme="coffee"] .save-badge.saved{background:rgba(18,32,16,0.70);border:1px solid rgba(74,160,80,0.30);color:#86d98a}
+.sdot{width:6px;height:6px;border-radius:50%;background:#34d399;animation:pulse 2s infinite;flex-shrink:0}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+
+/* reset confirm */
+.confirm-bar{display:none;background:rgba(239,68,68,0.10);border:1px solid rgba(239,68,68,0.25);border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:12px;color:#f87171;align-items:center;justify-content:space-between;gap:8px;font-family:'Inter',sans-serif}
+.confirm-bar.show{display:flex}
+.confirm-btns{display:flex;gap:6px}
+.confirm-yes{background:rgba(239,68,68,0.20);border:1px solid rgba(239,68,68,0.35);border-radius:6px;color:#f87171;padding:4px 10px;font-size:11px;font-weight:700;cursor:pointer}
+.confirm-no{background:transparent;border:1px solid var(--bdr);border-radius:6px;color:var(--dim);padding:4px 10px;font-size:11px;font-weight:600;cursor:pointer}
+
+/* drag handle */
+.drag-handle{color:var(--muted);font-size:13px;cursor:grab;padding:0 2px;flex-shrink:0;line-height:1;touch-action:none;user-select:none;opacity:0.5}
+.drag-handle:active{cursor:grabbing}
+.task.dragging{opacity:0.35;background:var(--check-done)}
+.task.drag-over{border-top:2px solid var(--a1) !important}
+
+/* nutrition trackers */
+.nutrition-card{background:var(--card);border:1px solid var(--bdr);border-radius:16px;padding:16px 16px 14px;margin-bottom:14px;backdrop-filter:blur(20px)}
+.nutrition-title{font-size:13px;font-weight:700;color:var(--a1);margin-bottom:14px;font-family:'Inter',sans-serif}
+[data-theme="coffee"] .nutrition-title{font-family:'Playfair Display',serif;font-size:14px}
+.nutrition-rings{display:flex;gap:12px;justify-content:center;margin-bottom:14px}
+.ring-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;flex:1}
+.ring-svg{width:120px;height:120px;overflow:visible}
+.ring-bg{fill:none;stroke:var(--progress-bg);stroke-width:10}
+.ring-fill{fill:none;stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset 0.5s ease;transform-origin:60px 60px;transform:rotate(-90deg)}
+.ring-pct{font-size:22px;font-weight:800;fill:var(--val);dominant-baseline:middle;text-anchor:middle;font-family:'Inter',sans-serif}
+.ring-sub{font-size:10px;fill:var(--dim);dominant-baseline:middle;text-anchor:middle;font-family:'Inter',sans-serif}
+.ring-name{font-size:12px;font-weight:700;color:var(--text);font-family:'Inter',sans-serif;text-align:center}
+.ring-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;width:100%}
+.ring-inp{background:var(--inp-bg);border:1px solid var(--inp-bdr);border-radius:8px;color:var(--text);padding:6px 8px;font-size:12px;outline:none;width:100%;font-family:'Inter',sans-serif;text-align:center;transition:border-color 0.2s;min-width:0}
+.ring-inp:focus{border-color:var(--a1)}
+.ring-sep{font-size:11px;color:var(--muted);font-family:'Inter',sans-serif;text-align:center}
+.ring-inp-labels{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;width:100%}
+.ring-inp-label{font-size:9px;color:var(--muted);font-family:'Inter',sans-serif;text-align:center;letter-spacing:0.5px;text-transform:uppercase}
+
+/* ═══ CALENDAR / GRID VIEW ═══ */
+.cal-card{background:var(--card);border:1px solid var(--bdr);border-radius:16px;padding:16px;margin-bottom:14px;backdrop-filter:blur(20px);overflow-x:auto}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.cal-nav-btn{background:var(--btn-bg);border:1px solid var(--btn-bdr);border-radius:8px;color:var(--btn-c);width:28px;height:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px;flex-shrink:0}
+.cal-nav-btn:hover{background:var(--bdr-h)}
+.cal-range{font-size:13px;font-weight:700;color:var(--val);font-family:'Inter',sans-serif;background:var(--check-done);padding:5px 12px;border-radius:8px}
+
+.grid-table{width:100%;border-collapse:collapse;min-width:480px}
+.grid-table th{font-size:10px;color:var(--dim);font-weight:700;padding:6px 4px;text-align:center;font-family:'Inter',sans-serif;text-transform:uppercase;letter-spacing:0.5px}
+.grid-table th.habit-col{text-align:left;padding-left:8px;min-width:140px}
+.grid-table td{padding:6px 4px;text-align:center;border-top:1px solid var(--bdr)}
+.grid-habit-name{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--text);padding-left:8px;white-space:nowrap}
+.grid-cell{width:34px;height:34px;border-radius:8px;margin:0 auto;cursor:pointer;transition:all 0.15s;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff}
+.grid-cell.empty{background:var(--grid-empty)}
+.grid-cell.future{background:var(--grid-future);cursor:default}
+.grid-cell.today-col{box-shadow:0 0 0 2px var(--a1)}
+.grid-cell:hover.empty{background:var(--bdr-h)}
+.grid-streak{font-size:10px;color:var(--streak);font-weight:700;display:flex;align-items:center;gap:2px;justify-content:center}
+
+.cal-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.cal-stat{background:var(--check-done);border-radius:10px;padding:10px 8px;text-align:center}
+.cal-stat-val{font-size:18px;font-weight:800;color:var(--val);font-family:'Inter',sans-serif}
+.cal-stat-label{font-size:9px;color:var(--dim);text-transform:uppercase;letter-spacing:0.5px;margin-top:2px;font-family:'Inter',sans-serif}
+
+.period-tabs{display:flex;gap:5px;margin-bottom:14px}
+.ptab{background:var(--btn-bg);border:1px solid var(--btn-bdr);border-radius:8px;color:var(--dim);padding:5px 13px;font-size:11px;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:'Inter',sans-serif}
+.ptab.active{background:var(--card);border-color:var(--a1);color:var(--val)}
+
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-thumb{background:var(--scroll);border-radius:2px}
+
+/* coin badge */
+.coin-badge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,rgba(251,191,36,0.18),rgba(245,158,11,0.10));border:1px solid rgba(251,191,36,0.35);border-radius:20px;padding:6px 14px;font-size:13px;font-weight:800;color:#fbbf24;font-family:'Inter',sans-serif;cursor:pointer;transition:transform 0.15s}
+.coin-badge:hover{transform:scale(1.04)}
+.coin-pop{position:fixed;pointer-events:none;font-size:14px;font-weight:800;color:#fbbf24;z-index:999;animation:coinFloat 0.9s ease-out forwards;font-family:'Inter',sans-serif}
+@keyframes coinFloat{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-40px) scale(1.3)}}
+
+/* locked theme buttons */
+.tbtn.locked{opacity:0.5;position:relative}
+.tbtn.locked::after{content:'🔒';font-size:9px;margin-left:3px}
+
+/* trophy tab + card */
+.trophy-icon-hdr{font-size:13px}
+.trophy-card{background:var(--card);border:1px solid var(--bdr);border-radius:16px;padding:24px 18px;margin-bottom:14px;backdrop-filter:blur(20px);text-align:center}
+.trophy-display{font-size:90px;line-height:1;margin-bottom:10px;filter:drop-shadow(0 4px 14px rgba(251,191,36,0.25))}
+.trophy-name{font-size:16px;font-weight:800;color:var(--val);font-family:'Inter',sans-serif;margin-bottom:4px}
+[data-theme="coffee"] .trophy-name{font-family:'Playfair Display',serif}
+.trophy-sub{font-size:12px;color:var(--dim);font-family:'Inter',sans-serif;margin-bottom:18px}
+.trophy-tiers{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;text-align:left}
+.trophy-tier{background:var(--check-done);border:1px solid var(--bdr);border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:10px;transition:all 0.2s}
+.trophy-tier.unlocked{border-color:var(--a1)}
+.trophy-tier.locked{opacity:0.45}
+.trophy-tier-icon{font-size:24px;flex-shrink:0}
+.trophy-tier-info{flex:1;min-width:0}
+.trophy-tier-name{font-size:12px;font-weight:700;color:var(--text);font-family:'Inter',sans-serif}
+.trophy-tier-cost{font-size:10px;color:var(--dim);font-family:'Inter',sans-serif}
+.trophy-tier-check{font-size:13px;color:#34d399;flex-shrink:0}
+
+/* journal */
+.journal-card{background:var(--card);border:1px solid var(--bdr);border-radius:16px;padding:16px;margin-bottom:14px;backdrop-filter:blur(20px)}
+.journal-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.journal-title{font-size:13px;font-weight:700;color:var(--a1);font-family:'Inter',sans-serif}
+[data-theme="coffee"] .journal-title{font-family:'Playfair Display',serif;font-size:14px}
+.journal-date{font-size:11px;color:var(--dim);font-family:'Inter',sans-serif}
+.journal-textarea{width:100%;min-height:160px;background:var(--inp-bg);border:1px solid var(--inp-bdr);border-radius:12px;color:var(--text);padding:14px;font-size:13px;line-height:1.6;outline:none;font-family:var(--font);resize:vertical;transition:border-color 0.2s}
+.journal-textarea:focus{border-color:var(--a1)}
+.journal-textarea::placeholder{color:var(--muted)}
+.journal-save-row{display:flex;justify-content:flex-end;margin-top:10px}
+.journal-save-btn{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;border:none;border-radius:10px;padding:8px 20px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:opacity 0.2s}
+.journal-save-btn:hover{opacity:0.88}
+
+.journal-entries{margin-top:6px}
+.journal-entry{background:var(--check-done);border:1px solid var(--bdr);border-radius:12px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:all 0.2s}
+.journal-entry:hover{border-color:var(--bdr-h)}
+.journal-entry-date{font-size:11px;font-weight:700;color:var(--a1);font-family:'Inter',sans-serif;margin-bottom:4px}
+.journal-entry-preview{font-size:12px;color:var(--text);line-height:1.5;font-family:var(--font);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.journal-entry-del{float:right;background:none;border:none;color:var(--del);font-size:12px;cursor:pointer;padding:2px 6px}
+
+/* points dropdown */
+.points-select{background:var(--inp-bg);border:1px solid var(--inp-bdr);border-radius:8px;color:var(--text);padding:7px 6px;font-size:11px;outline:none;font-family:'Inter',sans-serif;cursor:pointer;flex-shrink:0;width:64px;transition:border-color 0.2s}
+.points-select:focus{border-color:var(--a1)}
+.points-badge{display:flex;align-items:center;gap:2px;font-size:10px;font-weight:700;color:#fbbf24;background:rgba(251,191,36,0.12);border-radius:20px;padding:2px 7px;flex-shrink:0;font-family:'Inter',sans-serif;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hdr">
+    <div class="logo" id="logoEl">✦ Habits</div>
+    <div class="hdr-btns">
+      <div class="coin-badge" id="coinBadge" onclick="switchView('trophy')" title="View trophy room">🪙 <span id="coinCount">0</span></div>
+      <button class="hbtn" onclick="addTask()">＋ Add Habit</button>
+      <button class="hbtn danger" onclick="showConfirm()">✕ Clear Today</button>
+    </div>
+  </div>
+
+  <div class="theme-bar">
+    <span class="theme-label">Theme:</span>
+    <button class="tbtn active" id="tbtn-dark"   onclick="setTheme('dark')"  >🌌 Dark</button>
+    <button class="tbtn"        id="tbtn-light"  onclick="setTheme('light')" >🪟 Light</button>
+    <button class="tbtn"        id="tbtn-coffee" onclick="setTheme('coffee')">☕ Coffee</button>
+    <button class="tbtn"        id="tbtn-sunset" onclick="trySetTheme('sunset')">🌇 Sunset Glow</button>
+    <button class="tbtn"        id="tbtn-gate"   onclick="trySetTheme('gate')">🌉 Golden Gate</button>
+  </div>
+
+  <div class="save-badge saved" id="saveBadge">
+    <span class="sdot"></span>
+    <span id="saveText">Saved to your browser</span>
+  </div>
+
+  <div class="confirm-bar" id="confirmBar">
+    <span>Clear all checkmarks for today?</span>
+    <div class="confirm-btns">
+      <button class="confirm-yes" onclick="clearAll()">Yes, clear</button>
+      <button class="confirm-no"  onclick="hideConfirm()">Cancel</button>
+    </div>
+  </div>
+
+  <!-- MAIN TABS -->
+  <div class="main-tabs">
+    <div class="main-tab active" id="tab-today" onclick="switchView('today')">📋 Today</div>
+    <div class="main-tab" id="tab-calendar" onclick="switchView('calendar')">📅 Calendar</div>
+    <div class="main-tab" id="tab-journal" onclick="switchView('journal')">📔 Journal</div>
+    <div class="main-tab" id="tab-trophy" onclick="switchView('trophy')">🏆 Trophy</div>
+  </div>
+
+  <!-- ═══ TODAY VIEW ═══ -->
+  <div class="view active" id="view-today">
+
+    <div class="date-bar">
+      <div class="date-label">Today: <span id="dateLabel">—</span></div>
+      <div class="progress-wrap">
+        <div class="progress-txt" id="progressTxt">0 / 0</div>
+        <div class="progress-bg"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <!-- MORNING -->
+    <div class="section" style="--section-color:var(--morning);--section-top:var(--morning-top)">
+      <div class="section-hdr">
+        <div class="section-title"><span class="section-icon">🌅</span> Morning</div>
+        <span class="section-count" id="count-morning">0 / 0 done</span>
+      </div>
+      <div id="list-morning"></div>
+      <div class="add-row">
+        <input class="add-input" id="inp-morning" placeholder="Add morning habit..." onkeydown="if(event.key==='Enter')addTaskTo('morning')"/>
+        <select class="points-select" id="pts-morning"><option value="1">1 pts</option><option value="2">2 pts</option><option value="3">3 pts</option><option value="4">4 pts</option><option value="5">5 pts</option><option value="6">6 pts</option><option value="7">7 pts</option><option value="8">8 pts</option><option value="9">9 pts</option><option value="10" selected>10 pts</option><option value="11">11 pts</option><option value="12">12 pts</option><option value="13">13 pts</option><option value="14">14 pts</option><option value="15">15 pts</option><option value="16">16 pts</option><option value="17">17 pts</option><option value="18">18 pts</option><option value="19">19 pts</option><option value="20">20 pts</option><option value="21">21 pts</option><option value="22">22 pts</option><option value="23">23 pts</option><option value="24">24 pts</option><option value="25">25 pts</option><option value="26">26 pts</option><option value="27">27 pts</option><option value="28">28 pts</option><option value="29">29 pts</option><option value="30">30 pts</option><option value="31">31 pts</option><option value="32">32 pts</option><option value="33">33 pts</option><option value="34">34 pts</option><option value="35">35 pts</option><option value="36">36 pts</option><option value="37">37 pts</option><option value="38">38 pts</option><option value="39">39 pts</option><option value="40">40 pts</option><option value="41">41 pts</option><option value="42">42 pts</option><option value="43">43 pts</option><option value="44">44 pts</option><option value="45">45 pts</option><option value="46">46 pts</option><option value="47">47 pts</option><option value="48">48 pts</option><option value="49">49 pts</option><option value="50">50 pts</option><option value="51">51 pts</option><option value="52">52 pts</option><option value="53">53 pts</option><option value="54">54 pts</option><option value="55">55 pts</option><option value="56">56 pts</option><option value="57">57 pts</option><option value="58">58 pts</option><option value="59">59 pts</option><option value="60">60 pts</option><option value="61">61 pts</option><option value="62">62 pts</option><option value="63">63 pts</option><option value="64">64 pts</option><option value="65">65 pts</option><option value="66">66 pts</option><option value="67">67 pts</option><option value="68">68 pts</option><option value="69">69 pts</option><option value="70">70 pts</option><option value="71">71 pts</option><option value="72">72 pts</option><option value="73">73 pts</option><option value="74">74 pts</option><option value="75">75 pts</option><option value="76">76 pts</option><option value="77">77 pts</option><option value="78">78 pts</option><option value="79">79 pts</option><option value="80">80 pts</option><option value="81">81 pts</option><option value="82">82 pts</option><option value="83">83 pts</option><option value="84">84 pts</option><option value="85">85 pts</option><option value="86">86 pts</option><option value="87">87 pts</option><option value="88">88 pts</option><option value="89">89 pts</option><option value="90">90 pts</option><option value="91">91 pts</option><option value="92">92 pts</option><option value="93">93 pts</option><option value="94">94 pts</option><option value="95">95 pts</option><option value="96">96 pts</option><option value="97">97 pts</option><option value="98">98 pts</option><option value="99">99 pts</option><option value="100">100 pts</option><option value="101">101 pts</option><option value="102">102 pts</option><option value="103">103 pts</option><option value="104">104 pts</option><option value="105">105 pts</option><option value="106">106 pts</option><option value="107">107 pts</option><option value="108">108 pts</option><option value="109">109 pts</option><option value="110">110 pts</option><option value="111">111 pts</option><option value="112">112 pts</option><option value="113">113 pts</option><option value="114">114 pts</option><option value="115">115 pts</option><option value="116">116 pts</option><option value="117">117 pts</option><option value="118">118 pts</option><option value="119">119 pts</option><option value="120">120 pts</option><option value="121">121 pts</option><option value="122">122 pts</option><option value="123">123 pts</option><option value="124">124 pts</option><option value="125">125 pts</option></select>
+        <button class="add-btn" onclick="addTaskTo('morning')">＋</button>
+      </div>
+    </div>
+
+    <!-- AFTERNOON -->
+    <div class="section" style="--section-color:var(--afternoon);--section-top:var(--afternoon-top)">
+      <div class="section-hdr">
+        <div class="section-title"><span class="section-icon">☀️</span> Afternoon</div>
+        <span class="section-count" id="count-afternoon">0 / 0 done</span>
+      </div>
+      <div id="list-afternoon"></div>
+      <div class="add-row">
+        <input class="add-input" id="inp-afternoon" placeholder="Add afternoon habit..." onkeydown="if(event.key==='Enter')addTaskTo('afternoon')"/>
+        <select class="points-select" id="pts-afternoon"><option value="1">1 pts</option><option value="2">2 pts</option><option value="3">3 pts</option><option value="4">4 pts</option><option value="5">5 pts</option><option value="6">6 pts</option><option value="7">7 pts</option><option value="8">8 pts</option><option value="9">9 pts</option><option value="10" selected>10 pts</option><option value="11">11 pts</option><option value="12">12 pts</option><option value="13">13 pts</option><option value="14">14 pts</option><option value="15">15 pts</option><option value="16">16 pts</option><option value="17">17 pts</option><option value="18">18 pts</option><option value="19">19 pts</option><option value="20">20 pts</option><option value="21">21 pts</option><option value="22">22 pts</option><option value="23">23 pts</option><option value="24">24 pts</option><option value="25">25 pts</option><option value="26">26 pts</option><option value="27">27 pts</option><option value="28">28 pts</option><option value="29">29 pts</option><option value="30">30 pts</option><option value="31">31 pts</option><option value="32">32 pts</option><option value="33">33 pts</option><option value="34">34 pts</option><option value="35">35 pts</option><option value="36">36 pts</option><option value="37">37 pts</option><option value="38">38 pts</option><option value="39">39 pts</option><option value="40">40 pts</option><option value="41">41 pts</option><option value="42">42 pts</option><option value="43">43 pts</option><option value="44">44 pts</option><option value="45">45 pts</option><option value="46">46 pts</option><option value="47">47 pts</option><option value="48">48 pts</option><option value="49">49 pts</option><option value="50">50 pts</option><option value="51">51 pts</option><option value="52">52 pts</option><option value="53">53 pts</option><option value="54">54 pts</option><option value="55">55 pts</option><option value="56">56 pts</option><option value="57">57 pts</option><option value="58">58 pts</option><option value="59">59 pts</option><option value="60">60 pts</option><option value="61">61 pts</option><option value="62">62 pts</option><option value="63">63 pts</option><option value="64">64 pts</option><option value="65">65 pts</option><option value="66">66 pts</option><option value="67">67 pts</option><option value="68">68 pts</option><option value="69">69 pts</option><option value="70">70 pts</option><option value="71">71 pts</option><option value="72">72 pts</option><option value="73">73 pts</option><option value="74">74 pts</option><option value="75">75 pts</option><option value="76">76 pts</option><option value="77">77 pts</option><option value="78">78 pts</option><option value="79">79 pts</option><option value="80">80 pts</option><option value="81">81 pts</option><option value="82">82 pts</option><option value="83">83 pts</option><option value="84">84 pts</option><option value="85">85 pts</option><option value="86">86 pts</option><option value="87">87 pts</option><option value="88">88 pts</option><option value="89">89 pts</option><option value="90">90 pts</option><option value="91">91 pts</option><option value="92">92 pts</option><option value="93">93 pts</option><option value="94">94 pts</option><option value="95">95 pts</option><option value="96">96 pts</option><option value="97">97 pts</option><option value="98">98 pts</option><option value="99">99 pts</option><option value="100">100 pts</option><option value="101">101 pts</option><option value="102">102 pts</option><option value="103">103 pts</option><option value="104">104 pts</option><option value="105">105 pts</option><option value="106">106 pts</option><option value="107">107 pts</option><option value="108">108 pts</option><option value="109">109 pts</option><option value="110">110 pts</option><option value="111">111 pts</option><option value="112">112 pts</option><option value="113">113 pts</option><option value="114">114 pts</option><option value="115">115 pts</option><option value="116">116 pts</option><option value="117">117 pts</option><option value="118">118 pts</option><option value="119">119 pts</option><option value="120">120 pts</option><option value="121">121 pts</option><option value="122">122 pts</option><option value="123">123 pts</option><option value="124">124 pts</option><option value="125">125 pts</option></select>
+        <button class="add-btn" onclick="addTaskTo('afternoon')">＋</button>
+      </div>
+    </div>
+
+    <!-- NIGHT -->
+    <div class="section" style="--section-color:var(--night);--section-top:var(--night-top)">
+      <div class="section-hdr">
+        <div class="section-title"><span class="section-icon">🌙</span> Night</div>
+        <span class="section-count" id="count-night">0 / 0 done</span>
+      </div>
+      <div id="list-night"></div>
+      <div class="add-row">
+        <input class="add-input" id="inp-night" placeholder="Add night habit..." onkeydown="if(event.key==='Enter')addTaskTo('night')"/>
+        <select class="points-select" id="pts-night"><option value="1">1 pts</option><option value="2">2 pts</option><option value="3">3 pts</option><option value="4">4 pts</option><option value="5">5 pts</option><option value="6">6 pts</option><option value="7">7 pts</option><option value="8">8 pts</option><option value="9">9 pts</option><option value="10" selected>10 pts</option><option value="11">11 pts</option><option value="12">12 pts</option><option value="13">13 pts</option><option value="14">14 pts</option><option value="15">15 pts</option><option value="16">16 pts</option><option value="17">17 pts</option><option value="18">18 pts</option><option value="19">19 pts</option><option value="20">20 pts</option><option value="21">21 pts</option><option value="22">22 pts</option><option value="23">23 pts</option><option value="24">24 pts</option><option value="25">25 pts</option><option value="26">26 pts</option><option value="27">27 pts</option><option value="28">28 pts</option><option value="29">29 pts</option><option value="30">30 pts</option><option value="31">31 pts</option><option value="32">32 pts</option><option value="33">33 pts</option><option value="34">34 pts</option><option value="35">35 pts</option><option value="36">36 pts</option><option value="37">37 pts</option><option value="38">38 pts</option><option value="39">39 pts</option><option value="40">40 pts</option><option value="41">41 pts</option><option value="42">42 pts</option><option value="43">43 pts</option><option value="44">44 pts</option><option value="45">45 pts</option><option value="46">46 pts</option><option value="47">47 pts</option><option value="48">48 pts</option><option value="49">49 pts</option><option value="50">50 pts</option><option value="51">51 pts</option><option value="52">52 pts</option><option value="53">53 pts</option><option value="54">54 pts</option><option value="55">55 pts</option><option value="56">56 pts</option><option value="57">57 pts</option><option value="58">58 pts</option><option value="59">59 pts</option><option value="60">60 pts</option><option value="61">61 pts</option><option value="62">62 pts</option><option value="63">63 pts</option><option value="64">64 pts</option><option value="65">65 pts</option><option value="66">66 pts</option><option value="67">67 pts</option><option value="68">68 pts</option><option value="69">69 pts</option><option value="70">70 pts</option><option value="71">71 pts</option><option value="72">72 pts</option><option value="73">73 pts</option><option value="74">74 pts</option><option value="75">75 pts</option><option value="76">76 pts</option><option value="77">77 pts</option><option value="78">78 pts</option><option value="79">79 pts</option><option value="80">80 pts</option><option value="81">81 pts</option><option value="82">82 pts</option><option value="83">83 pts</option><option value="84">84 pts</option><option value="85">85 pts</option><option value="86">86 pts</option><option value="87">87 pts</option><option value="88">88 pts</option><option value="89">89 pts</option><option value="90">90 pts</option><option value="91">91 pts</option><option value="92">92 pts</option><option value="93">93 pts</option><option value="94">94 pts</option><option value="95">95 pts</option><option value="96">96 pts</option><option value="97">97 pts</option><option value="98">98 pts</option><option value="99">99 pts</option><option value="100">100 pts</option><option value="101">101 pts</option><option value="102">102 pts</option><option value="103">103 pts</option><option value="104">104 pts</option><option value="105">105 pts</option><option value="106">106 pts</option><option value="107">107 pts</option><option value="108">108 pts</option><option value="109">109 pts</option><option value="110">110 pts</option><option value="111">111 pts</option><option value="112">112 pts</option><option value="113">113 pts</option><option value="114">114 pts</option><option value="115">115 pts</option><option value="116">116 pts</option><option value="117">117 pts</option><option value="118">118 pts</option><option value="119">119 pts</option><option value="120">120 pts</option><option value="121">121 pts</option><option value="122">122 pts</option><option value="123">123 pts</option><option value="124">124 pts</option><option value="125">125 pts</option></select>
+        <button class="add-btn" onclick="addTaskTo('night')">＋</button>
+      </div>
+    </div>
+
+    <!-- NUTRITION TRACKERS -->
+    <div class="nutrition-card">
+      <div class="nutrition-title">🍽️ Nutrition Today</div>
+      <div class="nutrition-rings">
+        <div class="ring-wrap">
+          <svg class="ring-svg" viewBox="0 0 120 120">
+            <circle class="ring-bg" cx="60" cy="60" r="50"/>
+            <circle class="ring-fill" id="cal-ring" cx="60" cy="60" r="50" stroke="#f97316" stroke-dasharray="314.16" stroke-dashoffset="314.16"/>
+            <text class="ring-pct" id="cal-pct" x="60" y="56">0%</text>
+            <text class="ring-sub" id="cal-sub" x="60" y="72">0 / 0</text>
+          </svg>
+          <div class="ring-name">🔥 Calories</div>
+          <div class="ring-inp-labels"><span class="ring-inp-label">Today</span><span></span><span class="ring-inp-label">Goal</span></div>
+          <div class="ring-row">
+            <input class="ring-inp" id="cal-today" type="number" placeholder="0" oninput="updateRing('cal')"/>
+            <span class="ring-sep">/</span>
+            <input class="ring-inp" id="cal-goal" type="number" placeholder="2750" oninput="updateRing('cal')"/>
+          </div>
+        </div>
+        <div class="ring-wrap">
+          <svg class="ring-svg" viewBox="0 0 120 120">
+            <circle class="ring-bg" cx="60" cy="60" r="50"/>
+            <circle class="ring-fill" id="pro-ring" cx="60" cy="60" r="50" stroke="#a78bfa" stroke-dasharray="314.16" stroke-dashoffset="314.16"/>
+            <text class="ring-pct" id="pro-pct" x="60" y="56">0%</text>
+            <text class="ring-sub" id="pro-sub" x="60" y="72">0 / 0</text>
+          </svg>
+          <div class="ring-name">💪 Protein</div>
+          <div class="ring-inp-labels"><span class="ring-inp-label">Today</span><span></span><span class="ring-inp-label">Goal</span></div>
+          <div class="ring-row">
+            <input class="ring-inp" id="pro-today" type="number" placeholder="0" oninput="updateRing('pro')"/>
+            <span class="ring-sep">/</span>
+            <input class="ring-inp" id="pro-goal" type="number" placeholder="180" oninput="updateRing('pro')"/>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══ CALENDAR VIEW ═══ -->
+  <div class="view" id="view-calendar">
+
+    <div class="period-tabs">
+      <button class="ptab active" id="pt-week"  onclick="switchPeriod('week')">Weekly</button>
+      <button class="ptab"        id="pt-month" onclick="switchPeriod('month')">Monthly</button>
+    </div>
+
+    <div class="cal-card">
+      <div class="cal-nav">
+        <button class="cal-nav-btn" onclick="navPeriod(-1)">‹</button>
+        <span class="cal-range" id="calRange">—</span>
+        <button class="cal-nav-btn" onclick="navPeriod(1)">›</button>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="grid-table" id="gridTable"></table>
+      </div>
+      <div class="cal-stats">
+        <div class="cal-stat"><div class="cal-stat-val" id="statMet">0%</div><div class="cal-stat-label">Met</div></div>
+        <div class="cal-stat"><div class="cal-stat-val" id="statBestDay">0</div><div class="cal-stat-label">Best Day</div></div>
+        <div class="cal-stat"><div class="cal-stat-val" id="statTotalDone">0</div><div class="cal-stat-label">Total Done</div></div>
+        <div class="cal-stat"><div class="cal-stat-val" id="statBestStreak">0</div><div class="cal-stat-label">Best Streak</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══ JOURNAL VIEW ═══ -->
+  <div class="view" id="view-journal">
+    <div class="journal-card">
+      <div class="journal-hdr">
+        <span class="journal-title">📔 New Entry</span>
+        <span class="journal-date" id="journalToday">—</span>
+      </div>
+      <textarea class="journal-textarea" id="journalInput" placeholder="What's on your mind today? How are you feeling..."></textarea>
+      <div class="journal-save-row">
+        <button class="journal-save-btn" onclick="saveJournalEntry()">Save Entry</button>
+      </div>
+    </div>
+
+    <div class="journal-card">
+      <div class="journal-title" style="margin-bottom:12px">Past Entries</div>
+      <div class="journal-entries" id="journalEntries"></div>
+    </div>
+  </div>
+
+  <!-- ═══ TROPHY VIEW ═══ -->
+  <div class="view" id="view-trophy">
+    <div class="trophy-card">
+      <div class="trophy-display" id="trophyDisplay">🔒</div>
+      <div class="trophy-name" id="trophyName">No Trophy Yet</div>
+      <div class="trophy-sub" id="trophySub">Earn 17,500 coins to unlock your first trophy</div>
+      <div class="trophy-tiers" id="trophyTiers"></div>
+    </div>
+  </div>
+
+</div>
+
+
+<script type="module">
+import { initializeApp }   from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, collection, doc, onSnapshot, setDoc, getDoc, deleteDoc, writeBatch, runTransaction }
+  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey:"AIzaSyCU4b8_fwr7Qmkf94Zk7BpJgYSbXNgFU3w",
+  authDomain:"prolific-prism-tracker.firebaseapp.com",
+  projectId:"prolific-prism-tracker",
+  storageBucket:"prolific-prism-tracker.firebasestorage.app",
+  messagingSenderId:"179876502252",
+  appId:"1:179876502252:web:0ead987abfd6b38f56a3c9"
+};
+const app = initializeApp(firebaseConfig);
+const db  = getFirestore(app);
+
+// ── Firestore doc refs ────────────────────────────────────────────────────
+const HABITS_DOC  = doc(db,'habit_tracker','habits');
+const HISTORY_DOC = doc(db,'habit_tracker','history');
+const SETTINGS_DOC= doc(db,'habit_tracker','settings');
+const JOURNAL_DOC = doc(db,'habit_tracker','journal');
+
+// ── Default habits ────────────────────────────────────────────────────────
+const DEFAULTS = {
+  morning:[
+    {id:'m1', text:'Brush teeth',                   points:10},
+    {id:'m2', text:'Shower',                         points:10},
+    {id:'m3', text:'Skincare routine',               points:10},
+    {id:'m4', text:'Get dressed',                    points:10},
+    {id:'m5', text:'Eat breakfast',                  points:10},
+    {id:'m6', text:'Drink water (16oz)',              points:10},
+    {id:'m7', text:'Take vitamins',                  points:10},
+    {id:'m8', text:'Protein shake',                  points:10},
+    {id:'m9', text:'Eat two eggs',                   points:10},
+    {id:'m10',text:'Morning stretch / posture work', points:10},
+    {id:'m11',text:"Check today's goals",            points:10},
+  ],
+  afternoon:[
+    {id:'a1', text:'Eat lunch',              points:10},
+    {id:'a2', text:'Drink water',            points:10},
+    {id:'a3', text:'Workout / jump rope',    points:10},
+    {id:'a4', text:'Check Prolific',         points:10},
+    {id:'a5', text:'Check CalCareers',       points:10},
+    {id:'a6', text:'Walk (hit step goal)',   points:10},
+    {id:'a7', text:'Eat afternoon snack',    points:10},
+    {id:'a8', text:'Posture check',          points:10},
+  ],
+  night:[
+    {id:'n1', text:'Eat dinner',                   points:10},
+    {id:'n2', text:'Brush teeth',                  points:10},
+    {id:'n3', text:'Skincare routine',             points:10},
+    {id:'n4', text:'Shower / wind down',           points:10},
+    {id:'n5', text:'Nose breathing practice',      points:10},
+    {id:'n6', text:'No phone 30 min before bed',   points:10},
+    {id:'n7', text:"Review tomorrow's plan",       points:10},
+    {id:'n8', text:'Sleep by target time',         points:10},
+  ]
+};
+
+// ── State ─────────────────────────────────────────────────────────────────
+let habits   = { morning:[], afternoon:[], night:[] };
+let history  = {};   // { "2026-06-20": { "m1":true, ... }, ... }
+let coins    = 0;
+let goalCoins= 0;
+let journalEntries = [];
+let todayKey = '';
+let currentView   = 'today';
+let currentPeriod = 'week';
+let periodOffset  = 0;
+let _saving = false; // debounce flag
+
+// ── Date helpers ──────────────────────────────────────────────────────────
+function getToday(){
+  const d=new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function formatDate(key){
+  const [y,m,d]=key.split('-');
+  const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const dt=new Date(parseInt(y),parseInt(m)-1,parseInt(d));
+  return `${days[dt.getDay()]}, ${months[dt.getMonth()]} ${parseInt(d)}`;
+}
+function dateKey(d){ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+
+// ── Sync badge ────────────────────────────────────────────────────────────
+function setSync(status, text){
+  const b=document.getElementById('saveBadge');
+  const d=document.getElementById('syncDot');
+  if(!b||!d) return;
+  b.className='save-badge '+(status==='synced'?'saved':'saving');
+  d.style.background = status==='synced'?'#34d399':'#f59e0b';
+  document.getElementById('saveText').textContent = text;
+}
+
+// ── Save all state to Firestore ───────────────────────────────────────────
+let saveTimer = null;
+function scheduleSave(){
+  if(saveTimer) clearTimeout(saveTimer);
+  saveTimer = setTimeout(pushToFirestore, 800);
+}
+
+async function pushToFirestore(){
+  setSync('saving','Saving...');
+  try {
+    const batch = writeBatch(db);
+    batch.set(HABITS_DOC,  { data: JSON.stringify(habits) });
+    batch.set(HISTORY_DOC, { data: JSON.stringify(history) });
+    batch.set(SETTINGS_DOC,{ coins, goalCoins,
+      theme: document.documentElement.getAttribute('data-theme')||'dark',
+      nutrCalToday: document.getElementById('cal-today')?.value||'',
+      nutrCalGoal:  document.getElementById('cal-goal')?.value||'',
+      nutrProToday: document.getElementById('pro-today')?.value||'',
+      nutrProGoal:  document.getElementById('pro-goal')?.value||'',
+      nutrDate: todayKey
+    });
+    batch.set(JOURNAL_DOC, { data: JSON.stringify(journalEntries) });
+    await batch.commit();
+    setSync('synced','✓ Synced across all devices');
+  } catch(e){
+    setSync('saving','⚠ Save failed — retrying...');
+    console.error('Save error:',e);
+    setTimeout(pushToFirestore, 3000);
+  }
+}
+
+// ── Load all state from Firestore ─────────────────────────────────────────
+async function loadFromFirestore(){
+  setSync('saving','Connecting...');
+  todayKey = getToday();
+  document.getElementById('dateLabel').textContent = formatDate(todayKey);
+  document.getElementById('journalToday').textContent = formatDate(todayKey);
+
+  try {
+    const [habSnap, histSnap, setSnap, jourSnap] = await Promise.all([
+      getDoc(HABITS_DOC), getDoc(HISTORY_DOC), getDoc(SETTINGS_DOC), getDoc(JOURNAL_DOC)
+    ]);
+
+    // habits
+    if(habSnap.exists()){
+      habits = JSON.parse(habSnap.data().data);
+    } else {
+      habits = {
+        morning:  DEFAULTS.morning.map(t=>({...t})),
+        afternoon:DEFAULTS.afternoon.map(t=>({...t})),
+        night:    DEFAULTS.night.map(t=>({...t})),
+      };
+    }
+
+    // history
+    if(histSnap.exists()){
+      history = JSON.parse(histSnap.data().data);
+    }
+    if(!history[todayKey]) history[todayKey] = {};
+
+    // settings
+    if(setSnap.exists()){
+      const s = setSnap.data();
+      coins    = s.coins    || 0;
+      goalCoins= s.goalCoins|| 0;
+      const theme = s.theme || 'dark';
+      setTheme(theme);
+      // nutrition — reset if new day
+      const nutrDate = s.nutrDate || '';
+      if(nutrDate === todayKey){
+        if(s.nutrCalToday) document.getElementById('cal-today').value = s.nutrCalToday;
+        if(s.nutrCalGoal)  document.getElementById('cal-goal').value  = s.nutrCalGoal;
+        if(s.nutrProToday) document.getElementById('pro-today').value = s.nutrProToday;
+        if(s.nutrProGoal)  document.getElementById('pro-goal').value  = s.nutrProGoal;
+      } else {
+        if(s.nutrCalGoal)  document.getElementById('cal-goal').value  = s.nutrCalGoal;
+        if(s.nutrProGoal)  document.getElementById('pro-goal').value  = s.nutrProGoal;
+      }
+      updateRing('cal'); updateRing('pro');
+    } else {
+      setTheme('dark');
+    }
+    document.getElementById('coinCount').textContent = coins.toLocaleString();
+
+    // journal
+    if(jourSnap.exists()){
+      journalEntries = JSON.parse(jourSnap.data().data);
+    }
+
+    setSync('synced','✓ Synced across all devices');
+    renderToday();
+    renderJournal();
+    refreshThemeLocks();
+
+  } catch(e){
+    setSync('saving','⚠ Offline — changes saved locally');
+    console.error('Load error:',e);
+    // fall back to defaults so app still works offline
+    habits = {
+      morning:  DEFAULTS.morning.map(t=>({...t})),
+      afternoon:DEFAULTS.afternoon.map(t=>({...t})),
+      night:    DEFAULTS.night.map(t=>({...t})),
+    };
+    history[todayKey] = history[todayKey] || {};
+    setTheme('dark');
+    renderToday();
+  }
+}
+
+// ── Listen for live changes from other devices ────────────────────────────
+function startRealtimeListeners(){
+  // Listen to settings (coins, theme)
+  onSnapshot(SETTINGS_DOC, snap=>{
+    if(!snap.exists()) return;
+    const s = snap.data();
+    const newCoins = s.coins || 0;
+    if(newCoins !== coins){
+      coins = newCoins;
+      document.getElementById('coinCount').textContent = coins.toLocaleString();
+      refreshThemeLocks();
+    }
+  }, err=>console.log('settings listener:',err));
+
+  // Listen to habits
+  onSnapshot(HABITS_DOC, snap=>{
+    if(!snap.exists()) return;
+    const incoming = JSON.parse(snap.data().data);
+    // only update if different to avoid re-render loops
+    if(JSON.stringify(incoming)!==JSON.stringify(habits)){
+      habits = incoming;
+      renderToday();
+    }
+  }, err=>console.log('habits listener:',err));
+
+  // Listen to history (checkmarks)
+  onSnapshot(HISTORY_DOC, snap=>{
+    if(!snap.exists()) return;
+    const incoming = JSON.parse(snap.data().data);
+    if(JSON.stringify(incoming)!==JSON.stringify(history)){
+      history = incoming;
+      if(!history[todayKey]) history[todayKey]={};
+      renderToday();
+      if(currentView==='calendar') renderCalendar();
+    }
+  }, err=>console.log('history listener:',err));
+
+  // Listen to journal
+  onSnapshot(JOURNAL_DOC, snap=>{
+    if(!snap.exists()) return;
+    const incoming = JSON.parse(snap.data().data);
+    if(JSON.stringify(incoming)!==JSON.stringify(journalEntries)){
+      journalEntries = incoming;
+      if(currentView==='journal') renderJournal();
+    }
+  }, err=>console.log('journal listener:',err));
+}
+
+// ── Theme ─────────────────────────────────────────────────────────────────
+window.setTheme = function(t){
+  document.documentElement.setAttribute('data-theme',t);
+  ['dark','light','coffee','sunset','gate'].forEach(x=>{
+    document.getElementById('tbtn-'+x)?.classList.toggle('active',x===t);
+  });
+  const logos={coffee:'☕ Habits',sunset:'🌇 Habits',gate:'🌉 Habits'};
+  document.getElementById('logoEl').textContent = logos[t]||'✦ Habits';
+  if(currentView==='calendar') renderCalendar();
+  if(currentView==='trophy')   renderTrophy();
+  scheduleSave();
+};
+
+const THEME_COST={sunset:1000,gate:2000};
+window.trySetTheme = function(t){
+  const cost=THEME_COST[t];
+  if(coins<cost){
+    alert(`🔒 Locked! You need ${cost.toLocaleString()} coins.\nYou have ${coins.toLocaleString()} coins.\nKeep checking off habits!`);
+    return;
+  }
+  setTheme(t);
+};
+function refreshThemeLocks(){
+  document.getElementById('tbtn-sunset')?.classList.toggle('locked',coins<THEME_COST.sunset);
+  document.getElementById('tbtn-gate')?.classList.toggle('locked',coins<THEME_COST.gate);
+}
+
+// ── Main view switch ──────────────────────────────────────────────────────
+window.switchView = function(v){
+  currentView=v;
+  ['today','calendar','journal','trophy'].forEach(x=>{
+    document.getElementById('tab-'+x)?.classList.toggle('active',v===x);
+    document.getElementById('view-'+x)?.classList.toggle('active',v===x);
+  });
+  if(v==='calendar') renderCalendar();
+  if(v==='journal')  renderJournal();
+  if(v==='trophy')   renderTrophy();
+};
+
+window.switchPeriod = function(p){
+  currentPeriod=p; periodOffset=0;
+  document.getElementById('pt-week').classList.toggle('active',p==='week');
+  document.getElementById('pt-month').classList.toggle('active',p==='month');
+  renderCalendar();
+};
+window.navPeriod = function(dir){
+  periodOffset+=dir;
+  if(periodOffset>0) periodOffset=0;
+  renderCalendar();
+};
+
+// ── Coins ─────────────────────────────────────────────────────────────────
+function addCoins(amount, evt){
+  coins+=amount;
+  document.getElementById('coinCount').textContent=coins.toLocaleString();
+  refreshThemeLocks();
+  scheduleSave();
+  if(evt&&evt.clientX){
+    const pop=document.createElement('div');
+    pop.className='coin-pop';
+    pop.textContent='+'+amount+' 🪙';
+    pop.style.left=(evt.clientX-10)+'px';
+    pop.style.top=(evt.clientY-20)+'px';
+    document.body.appendChild(pop);
+    setTimeout(()=>pop.remove(),900);
+  }
+}
+
+// ── Streak calc ───────────────────────────────────────────────────────────
+function calcStreak(habitId){
+  let streak=0;
+  const d=new Date();
+  const todayDone=!!(history[todayKey]&&history[todayKey][habitId]);
+  if(!todayDone) d.setDate(d.getDate()-1);
+  while(true){
+    const k=dateKey(d);
+    if(history[k]&&history[k][habitId]){streak++;d.setDate(d.getDate()-1);}
+    else break;
+  }
+  return streak;
+}
+function calcLongestStreak(habitId){
+  const keys=Object.keys(history).sort();
+  let longest=0,current=0,prevDate=null;
+  keys.forEach(k=>{
+    if(history[k][habitId]){
+      const d=new Date(k+'T12:00:00');
+      if(prevDate){const diff=Math.round((d-prevDate)/86400000);if(diff===1)current++;else current=1;}
+      else current=1;
+      prevDate=d;
+      if(current>longest) longest=current;
+    }
+  });
+  return longest;
+}
+
+// ── Build points options ──────────────────────────────────────────────────
+function buildOpts(selected){
+  let html='';
+  for(let i=1;i<=125;i++) html+=`<option value="${i}"${i===selected?' selected':''}>${i} pts</option>`;
+  return html;
+}
+
+// ── Render today list ─────────────────────────────────────────────────────
+function getAllHabitsFlat(){
+  const flat=[];
+  ['morning','afternoon','night'].forEach(s=>{
+    habits[s].forEach((h,i)=>flat.push({...h,section:s,idx:i}));
+  });
+  return flat;
+}
+
+function renderToday(){
+  const sectionColor={morning:'var(--morning)',afternoon:'var(--afternoon)',night:'var(--night)'};
+  ['morning','afternoon','night'].forEach(section=>{
+    const list=document.getElementById('list-'+section);
+    const count=document.getElementById('count-'+section);
+    if(!list||!count) return;
+    const todayHist=history[todayKey]||{};
+    const done=habits[section].filter(h=>todayHist[h.id]).length;
+    const total=habits[section].length;
+    count.textContent=`${done} / ${total} done`;
+    list.innerHTML=habits[section].map((h,i)=>{
+      const isDone=!!todayHist[h.id];
+      const streak=calcStreak(h.id);
+      return `
+      <div class="task ${isDone?'done':''}"
+        draggable="true"
+        ondragstart="onDragStart(event,'${section}',${i})"
+        ondragover="onDragOver(event,${i})"
+        ondragleave="onDragLeave(event)"
+        ondrop="onDrop(event,'${section}',${i})"
+        ondragend="onDragEnd(event)"
+        data-section="${section}" data-idx="${i}">
+        <span class="drag-handle" onclick="event.stopPropagation()">⠿</span>
+        <div class="checkbox" onclick="toggle('${section}','${h.id}',event)">
+          <svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2,6 5,9 10,3"/></svg>
+        </div>
+        <span class="task-text" onclick="toggle('${section}','${h.id}',event)">${h.text}</span>
+        <select class="points-select" style="width:58px;padding:3px 4px;font-size:10px" onclick="event.stopPropagation()" onchange="changePoints('${section}',${i},this.value)">${buildOpts(h.points||10)}</select>
+        ${streak>0?`<span class="streak-badge">🔥${streak}</span>`:''}
+        <button class="add-btn" style="background:transparent;border:none;color:var(--del);font-size:13px;padding:2px 4px;font-weight:400" onclick="event.stopPropagation();deleteTask('${section}',${i})" title="Delete">✕</button>
+      </div>`;
+    }).join('');
+  });
+  updateProgress();
+}
+
+function updateProgress(){
+  const todayHist=history[todayKey]||{};
+  let done=0,total=0;
+  ['morning','afternoon','night'].forEach(s=>{
+    total+=habits[s].length;
+    done+=habits[s].filter(h=>todayHist[h.id]).length;
+  });
+  document.getElementById('progressTxt').textContent=`${done} / ${total}`;
+  document.getElementById('progressFill').style.width=total?`${(done/total*100).toFixed(0)}%`:'0%';
+}
+
+// ── Toggle checkmark ──────────────────────────────────────────────────────
+function findHabitById(habitId){
+  for(const s of ['morning','afternoon','night']){
+    const h=habits[s].find(x=>x.id===habitId);
+    if(h) return h;
+  }
+  return null;
+}
+
+window.toggle = function(section, habitId, evt){
+  if(!history[todayKey]) history[todayKey]={};
+  const wasChecked=!!history[todayKey][habitId];
+  history[todayKey][habitId]=!wasChecked;
+  if(!history[todayKey][habitId]){
+    delete history[todayKey][habitId];
+  } else {
+    const h=findHabitById(habitId);
+    addCoins((h&&h.points)||10, evt);
+  }
+  scheduleSave();
+  renderToday();
+};
+
+// ── Add / Delete / Change points ──────────────────────────────────────────
+window.addTaskTo = function(section){
+  const inp=document.getElementById('inp-'+section);
+  const pts=document.getElementById('pts-'+section);
+  const text=inp.value.trim();
+  if(!text) return;
+  const points=parseInt(pts?.value)||10;
+  const id=section[0]+Date.now();
+  habits[section].push({id,text,points});
+  inp.value='';
+  scheduleSave();
+  renderToday();
+};
+
+window.deleteTask = function(section,i){
+  habits[section].splice(i,1);
+  scheduleSave();
+  renderToday();
+};
+
+window.changePoints = function(section,idx,val){
+  habits[section][idx].points=parseInt(val)||10;
+  scheduleSave();
+};
+
+window.addTask = function(){
+  document.getElementById('inp-morning').focus();
+  document.getElementById('inp-morning').scrollIntoView({behavior:'smooth'});
+};
+
+// ── Clear today ───────────────────────────────────────────────────────────
+window.showConfirm=function(){ document.getElementById('confirmBar').classList.add('show'); };
+window.hideConfirm=function(){ document.getElementById('confirmBar').classList.remove('show'); };
+window.clearAll=function(){
+  history[todayKey]={};
+  hideConfirm();
+  scheduleSave();
+  renderToday();
+};
+
+// ── Auto midnight reset ───────────────────────────────────────────────────
+function checkMidnight(){
+  const newDay=getToday();
+  if(newDay!==todayKey){
+    todayKey=newDay;
+    document.getElementById('dateLabel').textContent=formatDate(todayKey);
+    document.getElementById('journalToday').textContent=formatDate(todayKey);
+    if(!history[todayKey]) history[todayKey]={};
+    // reset nutrition today values
+    document.getElementById('cal-today').value='';
+    document.getElementById('pro-today').value='';
+    updateRing('cal'); updateRing('pro');
+    scheduleSave();
+    renderToday();
+  }
+}
+setInterval(checkMidnight,60000);
+
+// ── Drag to reorder ───────────────────────────────────────────────────────
+let dragSection=null,dragIdx=null;
+window.onDragStart=function(e,section,i){dragSection=section;dragIdx=i;e.currentTarget.classList.add('dragging');e.dataTransfer.effectAllowed='move';};
+window.onDragOver=function(e){e.preventDefault();e.dataTransfer.dropEffect='move';e.currentTarget.classList.add('drag-over');};
+window.onDragLeave=function(e){e.currentTarget.classList.remove('drag-over');};
+window.onDrop=function(e,section,toIdx){
+  e.preventDefault();e.currentTarget.classList.remove('drag-over');
+  if(dragSection!==section||dragIdx===toIdx) return;
+  const arr=habits[section];
+  const [moved]=arr.splice(dragIdx,1);
+  arr.splice(toIdx,0,moved);
+  dragSection=null;dragIdx=null;
+  scheduleSave();renderToday();
+};
+window.onDragEnd=function(e){
+  e.currentTarget.classList.remove('dragging');
+  document.querySelectorAll('.task').forEach(t=>t.classList.remove('drag-over'));
+};
+
+let touchDragSection=null,touchDragIdx=null;
+document.addEventListener('touchstart',e=>{
+  const task=e.target.closest('.task'),handle=e.target.closest('.drag-handle');
+  if(!handle||!task) return;
+  touchDragSection=task.dataset.section;touchDragIdx=parseInt(task.dataset.idx);
+  task.classList.add('dragging');
+},{passive:true});
+document.addEventListener('touchmove',e=>{
+  if(touchDragSection===null) return;
+  const el=document.elementFromPoint(e.touches[0].clientX,e.touches[0].clientY);
+  const overTask=el?.closest('.task');
+  document.querySelectorAll('.task').forEach(t=>t.classList.remove('drag-over'));
+  if(overTask) overTask.classList.add('drag-over');
+},{passive:true});
+document.addEventListener('touchend',e=>{
+  if(touchDragSection===null) return;
+  const el=document.elementFromPoint(e.changedTouches[0].clientX,e.changedTouches[0].clientY);
+  const overTask=el?.closest('.task');
+  document.querySelectorAll('.task').forEach(t=>{t.classList.remove('drag-over');t.classList.remove('dragging');});
+  if(overTask&&overTask.dataset.section===touchDragSection){
+    const toIdx=parseInt(overTask.dataset.idx);
+    if(toIdx!==touchDragIdx){
+      const arr=habits[touchDragSection];
+      const [moved]=arr.splice(touchDragIdx,1);
+      arr.splice(toIdx,0,moved);
+      scheduleSave();renderToday();
+    }
+  }
+  touchDragSection=null;touchDragIdx=null;
+});
+
+// ── Nutrition rings ───────────────────────────────────────────────────────
+const CIRC=314.16;
+window.updateRing=function(type){
+  const todayVal=parseFloat(document.getElementById(type+'-today').value)||0;
+  const goalVal =parseFloat(document.getElementById(type+'-goal').value)||0;
+  const pct=goalVal>0?Math.min(todayVal/goalVal,1):0;
+  document.getElementById(type+'-ring').style.strokeDashoffset=CIRC-(pct*CIRC);
+  document.getElementById(type+'-pct').textContent=goalVal>0?Math.round(pct*100)+'%':'0%';
+  document.getElementById(type+'-sub').textContent=`${todayVal} / ${goalVal}`;
+  scheduleSave();
+};
+function updateRing(type){ window.updateRing(type); }
+
+// ── Calendar / Grid ───────────────────────────────────────────────────────
+function getWeekDates(offset){
+  const now=new Date(),day=now.getDay(),mon=new Date(now);
+  mon.setDate(now.getDate()-((day+6)%7)+offset*7);
+  return Array.from({length:7},(_,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return d;});
+}
+function getMonthDates(offset){
+  const now=new Date(),target=new Date(now.getFullYear(),now.getMonth()+offset,1);
+  const y=target.getFullYear(),m=target.getMonth(),dim=new Date(y,m+1,0).getDate();
+  return Array.from({length:dim},(_,i)=>new Date(y,m,i+1));
+}
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const DAY_LABELS=['S','M','T','W','T','F','S'];
+
+function renderCalendar(){
+  const dates=currentPeriod==='week'?getWeekDates(periodOffset):getMonthDates(periodOffset);
+  const todayK=getToday();
+  let rangeLabel;
+  if(currentPeriod==='week'){
+    const opts={month:'short',day:'numeric'};
+    rangeLabel=`${dates[0].toLocaleDateString('en-US',opts)} - ${dates[6].toLocaleDateString('en-US',opts)}`;
+  } else {
+    rangeLabel=dates[0].toLocaleDateString('en-US',{month:'long',year:'numeric'});
+  }
+  document.getElementById('calRange').textContent=rangeLabel;
+
+  const allHabits=getAllHabitsFlat();
+  const sColor={morning:'var(--morning)',afternoon:'var(--afternoon)',night:'var(--night)'};
+
+  let html='<thead><tr><th class="habit-col">Habit</th>';
+  dates.forEach(d=>{
+    const k=dateKey(d);
+    const lbl=currentPeriod==='week'?DAY_LABELS[d.getDay()]:d.getDate();
+    html+=`<th style="${k===todayK?'color:var(--a1)':''}">${lbl}</th>`;
+  });
+  html+='<th>🔥</th></tr></thead><tbody>';
+
+  allHabits.forEach(h=>{
+    html+=`<tr><td><div class="grid-habit-name"><span style="width:6px;height:6px;border-radius:50%;background:${sColor[h.section]};flex-shrink:0"></span>${h.text}</div></td>`;
+    dates.forEach(d=>{
+      const k=dateKey(d),isFuture=d>new Date(),isToday=k===todayK;
+      const isDone=history[k]&&history[k][h.id];
+      const bg=isDone?sColor[h.section]:'';
+      html+=`<td><div class="grid-cell ${isFuture?'future':(isDone?'':'empty')} ${isToday?'today-col':''}" style="${bg?`background:${bg}`:''}" onclick="${isFuture?'':` toggleHistory('${k}','${h.id}',event)`}">${isDone?'✓':''}</div></td>`;
+    });
+    html+=`<td><div class="grid-streak">${calcStreak(h.id)>0?'🔥'+calcStreak(h.id):'—'}</div></td></tr>`;
+  });
+  html+='</tbody>';
+  document.getElementById('gridTable').innerHTML=html;
+
+  let totalCells=0,doneCells=0,bestDayCount=0,totalDoneAll=0,bestStreak=0;
+  dates.forEach(d=>{
+    const k=dateKey(d);
+    if(d>new Date()) return;
+    let dayCount=0;
+    allHabits.forEach(h=>{totalCells++;if(history[k]&&history[k][h.id]){doneCells++;dayCount++;}});
+    if(dayCount>bestDayCount) bestDayCount=dayCount;
+  });
+  Object.values(history).forEach(day=>{ totalDoneAll+=Object.values(day).filter(Boolean).length; });
+  allHabits.forEach(h=>{ const s=calcLongestStreak(h.id);if(s>bestStreak) bestStreak=s; });
+  document.getElementById('statMet').textContent=totalCells>0?Math.round(doneCells/totalCells*100)+'%':'0%';
+  document.getElementById('statBestDay').textContent=bestDayCount;
+  document.getElementById('statTotalDone').textContent=totalDoneAll;
+  document.getElementById('statBestStreak').textContent=bestStreak;
+}
+
+window.toggleHistory=function(dateK,habitId,evt){
+  if(!history[dateK]) history[dateK]={};
+  const wasChecked=!!history[dateK][habitId];
+  history[dateK][habitId]=!wasChecked;
+  if(!history[dateK][habitId]) delete history[dateK][habitId];
+  else addCoins(findHabitById(habitId)?.points||10, evt);
+  scheduleSave();
+  renderCalendar();
+  if(dateK===todayKey) renderToday();
+};
+
+// ── Trophy ────────────────────────────────────────────────────────────────
+const TROPHY_TIERS=[
+  {key:'black',   name:'Black Trophy',        cost:17500,  icon:'🏆',filter:'grayscale(1) brightness(0.4)'},
+  {key:'bronze',  name:'Bronze Trophy',       cost:20000,  icon:'🏆',filter:'sepia(1) saturate(2) hue-rotate(-20deg) brightness(0.85)'},
+  {key:'silver',  name:'Silver Trophy',       cost:25000,  icon:'🏆',filter:'grayscale(1) brightness(1.3) contrast(1.1)'},
+  {key:'obsidian',name:'Obsidian Trophy',     cost:30000,  icon:'🏆',filter:'grayscale(1) brightness(0.15) contrast(1.5)'},
+  {key:'carbon',  name:'Carbon Fiber Trophy', cost:50000,  icon:'🏆',filter:'grayscale(1) brightness(0.3) contrast(2) hue-rotate(180deg)'},
+  {key:'gold',    name:'Shiny Gold Trophy',   cost:100000, icon:'🏆',filter:'sepia(1) saturate(4) hue-rotate(-10deg) brightness(1.25) drop-shadow(0 0 12px gold)'},
+];
+
+function renderTrophy(){
+  let highest=null;
+  TROPHY_TIERS.forEach(t=>{ if(coins>=t.cost) highest=t; });
+  const dispEl=document.getElementById('trophyDisplay');
+  if(highest){
+    dispEl.textContent=highest.icon; dispEl.style.filter=highest.filter;
+    document.getElementById('trophyName').textContent=highest.name;
+    const next=TROPHY_TIERS.find(t=>t.cost>highest.cost);
+    document.getElementById('trophySub').textContent=next
+      ?`${(next.cost-coins).toLocaleString()} more coins until ${next.name}`
+      :'Max tier reached — you collected them all! 🎉';
+  } else {
+    dispEl.textContent='🔒'; dispEl.style.filter='none';
+    document.getElementById('trophyName').textContent='No Trophy Yet';
+    document.getElementById('trophySub').textContent=`${(17500-coins).toLocaleString()} more coins until your first trophy`;
+  }
+  document.getElementById('trophyTiers').innerHTML=TROPHY_TIERS.map(t=>{
+    const unlocked=coins>=t.cost;
+    return `<div class="trophy-tier ${unlocked?'unlocked':'locked'}">
+      <span class="trophy-tier-icon" style="filter:${t.filter}">${t.icon}</span>
+      <div class="trophy-tier-info"><div class="trophy-tier-name">${t.name}</div><div class="trophy-tier-cost">${t.cost.toLocaleString()} coins</div></div>
+      <span class="trophy-tier-check">${unlocked?'✓':'🔒'}</span>
+    </div>`;
+  }).join('');
+}
+
+// ── Journal ───────────────────────────────────────────────────────────────
+function renderJournal(){
+  document.getElementById('journalToday').textContent=formatDate(todayKey);
+  const list=document.getElementById('journalEntries');
+  if(!journalEntries.length){
+    list.innerHTML='<div style="text-align:center;color:var(--muted);padding:24px;font-size:13px">No entries yet — write your first one above ✦</div>';
+    return;
+  }
+  list.innerHTML=journalEntries.map(e=>`
+    <div class="journal-entry" onclick="openJournalEntry(${e.id})">
+      <button class="journal-entry-del" onclick="deleteJournalEntry(${e.id},event)">✕</button>
+      <div class="journal-entry-date">${e.dateLabel}</div>
+      <div class="journal-entry-preview">${e.text.replace(/</g,'&lt;')}</div>
+    </div>`).join('');
+}
+
+window.saveJournalEntry=function(){
+  const text=document.getElementById('journalInput').value.trim();
+  if(!text) return;
+  journalEntries.unshift({id:Date.now(),date:todayKey,dateLabel:formatDate(todayKey),text});
+  document.getElementById('journalInput').value='';
+  scheduleSave();
+  renderJournal();
+};
+window.deleteJournalEntry=function(id,evt){
+  if(evt) evt.stopPropagation();
+  if(!confirm('Delete this journal entry?')) return;
+  journalEntries=journalEntries.filter(e=>e.id!==id);
+  scheduleSave();
+  renderJournal();
+};
+window.openJournalEntry=function(id){
+  const entry=journalEntries.find(e=>e.id===id);
+  if(!entry) return;
+  document.getElementById('journalInput').value=entry.text;
+  document.getElementById('journalInput').scrollIntoView({behavior:'smooth'});
+  document.getElementById('journalInput').focus();
+};
+
+// ── Init ──────────────────────────────────────────────────────────────────
+await loadFromFirestore();
+startRealtimeListeners();
+</script>
+</body>
+</html>
